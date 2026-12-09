@@ -16,6 +16,10 @@ import * as tree from './tree'
 import * as report from './report'
 import * as baseline from './baseline'
 import * as compare from './compare'
+import * as traceimport from './traceimport'
+import * as tracewindow from './tracewindow'
+import * as traceclaim from './traceclaim'
+import * as traceactivity from './traceactivity'
 
 const DOMAINS = {
   profile,
@@ -36,6 +40,10 @@ const DOMAINS = {
   report,
   baseline,
   compare,
+  traceimport,
+  tracewindow,
+  traceclaim,
+  traceactivity,
 }
 
 export function domainFor(key: string) {

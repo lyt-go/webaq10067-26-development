@@ -109,4 +109,22 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
     { "id": 3, "status": "已确认", "pending": false, "abnormal": false, "基准剖面": "搜索列表页剖面", "目标剖面": "用户中心剖面", "差异比率": "5.2", "登记编号": "COMP-0003", "负责人": "lisi", "生效版本": "1.3.0", "附注": "搜索vs用户" },
     { "id": 4, "status": "已确认", "pending": false, "abnormal": false, "基准剖面": "商品详情页面试剖", "目标剖面": "搜索列表页剖面", "差异比率": "15.8", "登记编号": "COMP-0004", "负责人": "wangwu", "生效版本": "1.3.0", "附注": "详情vs搜索" },
   ],
+  "traceimport": [
+    { "id": 1, "status": "脚本复核待办", "pending": true, "abnormal": true, "导入编号": "TRAC-0001", "脚本名称": "gallery-section-profile", "采集轮次": "RUN-20251205-093012-gallery-sectio-a1b2c3", "来源文件名": "gallery-cold-open-trace.json", "导航条数": 2, "已确证时间段": 1, "待证实时间段": 1, "文件完整性": "尾部中断", "内容指纹": "7f3a9c21", "导入时刻": "2025-12-05 09:31:40", "负责人": "zhangsan", "附注": "生产图册冷打开后点击沿线剖面，关闭页面导致记录中断；仅前缀导航已确证" },
+    { "id": 2, "status": "待复测", "pending": true, "abnormal": false, "导入编号": "TRAC-0002", "脚本名称": "gallery-section-profile", "采集轮次": "RUN-20251205-093105-gallery-sectio-d4e5f6", "来源文件名": "gallery-cold-open-trace.json", "导航条数": 1, "已确证时间段": 1, "待证实时间段": 0, "文件完整性": "完整", "内容指纹": "2b81e07d", "导入时刻": "2025-12-05 09:32:05", "负责人": "zhangsan", "附注": "并发的另一采集轮次，同名脚本；独立轮次，未与上一轮互相拼尾段" },
+  ],
+  "tracewindow": [
+    { "id": 1, "status": "已确认", "pending": false, "abnormal": false, "时间段编号": "WIND-0001", "所属轮次": "RUN-20251205-093012-gallery-sectio-a1b2c3", "导入编号": "TRAC-0001", "导航序号": 1, "页面URL": "https://gallery.example.com/cold-open", "起始相对毫秒": 0, "结束相对毫秒": 1840, "证据状态": "已确证", "资源条数": 14, "完整资源数": 14, "证据说明": "主文档资源具备完整的请求-响应-结束事件", "登记编号": "WIND-0001", "负责人": "zhangsan", "附注": "复查人可按此原时间段实际重测" },
+    { "id": 2, "status": "待确认", "pending": true, "abnormal": true, "时间段编号": "WIND-0002", "所属轮次": "RUN-20251205-093012-gallery-sectio-a1b2c3", "导入编号": "TRAC-0001", "导航序号": 2, "页面URL": "https://gallery.example.com/section-profile", "起始相对毫秒": 1860, "结束相对毫秒": 1860, "证据状态": "待证实", "资源条数": 1, "完整资源数": 0, "证据说明": "仅观察到导航，记录在资源响应/结束事件落地前中断，该时间段缺少可复核证据", "登记编号": "WIND-0002", "负责人": "zhangsan", "附注": "须等原轮完整文件补齐后才能取得复测资格" },
+    { "id": 3, "status": "已确认", "pending": false, "abnormal": false, "时间段编号": "WIND-0003", "所属轮次": "RUN-20251205-093105-gallery-sectio-d4e5f6", "导入编号": "TRAC-0002", "导航序号": 1, "页面URL": "https://gallery.example.com/cold-open", "起始相对毫秒": 0, "结束相对毫秒": 1620, "证据状态": "已确证", "资源条数": 12, "完整资源数": 12, "证据说明": "导航后有 12 条资源完成完整请求生命周期", "登记编号": "WIND-0003", "负责人": "zhangsan", "附注": "另一并发轮次的独立观察" },
+  ],
+  "traceclaim": [
+    { "id": 1, "status": "已确认", "pending": false, "abnormal": false, "领用编号": "CLAI-0001", "所属轮次": "RUN-20251205-093012-gallery-sectio-a1b2c3", "导入编号": "TRAC-0001", "时间段编号": "WIND-0001", "脚本名称": "gallery-section-profile", "复测人": "lisi", "领用时刻": "2025-12-05 10:02:11", "复测资格": "允许按已确证段复测", "依据说明": "时间段WIND-0001具备完整资源生命周期证据，可按原时间段（0ms~1840ms）实际复测", "登记编号": "CLAI-0001", "负责人": "lisi", "附注": "已据领用记录确认前缀段仍可使用" },
+    { "id": 2, "status": "已确认", "pending": false, "abnormal": true, "领用编号": "CLAI-0002", "所属轮次": "RUN-20251205-093012-gallery-sectio-a1b2c3", "导入编号": "TRAC-0001", "时间段编号": "WIND-0002", "脚本名称": "gallery-section-profile", "复测人": "lisi", "领用时刻": "2025-12-05 10:05:47", "复测资格": "须补齐完整文件后重取资格", "依据说明": "时间段WIND-0002导入时无完整资源证据，不能据此复测；须确认完整文件后重新取得资格", "登记编号": "CLAI-0002", "负责人": "lisi", "附注": "禁止拿并发另一轮尾段补本轮" },
+  ],
+  "traceactivity": [
+    { "id": 1, "status": "已确认", "pending": false, "abnormal": true, "记录编号": "ACTV-0001", "所属轮次": "RUN-20251205-093012-gallery-sectio-a1b2c3", "活动类型": "轨迹导入", "活动时刻": "2025-12-05 09:31:40", "操作人": "zhangsan", "涉及时间段": "WIND-0001,WIND-0002", "证据结论": "1段已确证，1段无证据", "活动说明": "导入gallery-cold-open-trace.json（尾部中断），识别2次导航", "登记编号": "ACTV-0001", "负责人": "zhangsan", "附注": "" },
+    { "id": 2, "status": "已确认", "pending": false, "abnormal": false, "记录编号": "ACTV-0002", "所属轮次": "RUN-20251205-093012-gallery-sectio-a1b2c3", "活动类型": "导航证据登记", "活动时刻": "2025-12-05 09:31:40", "操作人": "zhangsan", "涉及时间段": "WIND-0001", "证据结论": "已确证", "活动说明": "导航#1 https://gallery.example.com/cold-open：主文档资源具备完整的请求-响应-结束事件", "登记编号": "ACTV-0002", "负责人": "zhangsan", "附注": "" },
+    { "id": 3, "status": "已确认", "pending": false, "abnormal": true, "记录编号": "ACTV-0003", "所属轮次": "RUN-20251205-093012-gallery-sectio-a1b2c3", "活动类型": "导航证据登记", "活动时刻": "2025-12-05 09:31:40", "操作人": "zhangsan", "涉及时间段": "WIND-0002", "证据结论": "无证据", "活动说明": "导航#2 https://gallery.example.com/section-profile：仅观察到导航，记录在资源响应/结束事件落地前中断", "登记编号": "ACTV-0003", "负责人": "zhangsan", "附注": "旧活动记录，长期保留证据缺口" },
+  ],
 }
